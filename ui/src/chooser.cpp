@@ -414,14 +414,9 @@ std::optional<client::Product> choose_product() {
     QDialog dialog;
     dialog.setProperty(title_bar::kMinimisableProperty, true);
     dialog.setWindowTitle(QStringLiteral("PingwinRoblox"));
+    dialog.setProperty(title_bar::kHideIconProperty, true);
     auto* layout = new QVBoxLayout(&dialog);
     layout->setSizeConstraint(QLayout::SetFixedSize);
-
-    constexpr int kCube = 96;
-    constexpr int kTitle = 138;
-    constexpr int kOverlap = 8;
-    constexpr int kGap = 40 - kGlowReach;
-    auto* header = new Emblem(kCube, kTitle, kOverlap, &dialog);
 
     auto* about = new QVBoxLayout();
     about->addStretch();
@@ -466,9 +461,9 @@ std::optional<client::Product> choose_product() {
     about->addStretch();
 
     auto* top = new QHBoxLayout();
-    top->addWidget(header, 0, Qt::AlignLeft | Qt::AlignVCenter);
-    top->addSpacing(kGap);
+    top->addStretch();
     top->addLayout(about);
+    top->addStretch();
     layout->addLayout(top);
 
     QStringList quotes;
@@ -497,7 +492,7 @@ std::optional<client::Product> choose_product() {
         // Fixed to the header's width so long lines wrap.
         quote->setFixedWidth(top->sizeHint().width());
         layout->addWidget(quote, 0, Qt::AlignHCenter);
-        // Clicking the logo shows another quote, never the same one twice in a row.
+        // Rotate the small welcome message without requiring a logo.
         auto show_quote = [quote, quotes, shown = qsizetype(-1)]() mutable {
             qsizetype next = QRandomGenerator::global()->bounded(quotes.size() - (shown < 0 ? 0 : 1));
             if (shown >= 0 && next >= shown) ++next;
@@ -506,7 +501,6 @@ std::optional<client::Product> choose_product() {
             quote->setText(QStringLiteral("<i>%1</i>").arg(quotes.at(next).toHtmlEscaped()));
         };
         show_quote();
-        header->on_click(show_quote);
     }
     if (const auto missing = missing_wpe()) {
         QFrame* warning = command_warning(&dialog, missing->text, missing->command);
