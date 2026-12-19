@@ -112,9 +112,9 @@ export DESKTOP="/usr/share/applications/$app_id.desktop"
 export ICON="/usr/share/icons/hicolor/256x256/apps/$app_id.png"
 packages="$build_dir/packages"
 export OUTPATH="$packages"
-export OUTNAME="Stud-$arch.AppImage"
+export OUTNAME="PingwinRoblox-$arch.AppImage"
 # Lets AppImageUpdate update Stud in place from the latest release's .zsync.
-export UPINFO="gh-releases-zsync|CatPieLeaf|Stud|latest|$OUTNAME.zsync"
+export UPINFO="gh-releases-zsync|pingwinek-432|PingwinRoblox|latest|$OUTNAME.zsync"
 export DEPLOY_QT=1 DEPLOY_VULKAN=1 DEPLOY_OPENGL=1 DEPLOY_PULSE=1
 # Only the UI can be traced: Rosemary exits at once without a client to run.
 export STRACE_BINARY=stud
