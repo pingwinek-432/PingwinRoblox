@@ -413,7 +413,7 @@ const char* const kQuotes[] = {
 std::optional<client::Product> choose_product() {
     QDialog dialog;
     dialog.setProperty(title_bar::kMinimisableProperty, true);
-    dialog.setWindowTitle(QStringLiteral("Stud"));
+    dialog.setWindowTitle(QStringLiteral("PingwinRoblox"));
     auto* layout = new QVBoxLayout(&dialog);
     layout->setSizeConstraint(QLayout::SetFixedSize);
 
@@ -425,7 +425,7 @@ std::optional<client::Product> choose_product() {
 
     auto* about = new QVBoxLayout();
     about->addStretch();
-    auto* by = new QLabel(QCoreApplication::translate("stud::ui::Chooser", "By %1").arg(QStringLiteral("CatPieLeaf")),
+    auto* by = new QLabel(QCoreApplication::translate("stud::ui::Chooser", "PingwinRoblox — Linux Gaming Launcher"),
                           &dialog);
     auto* version = new QLabel(
         QCoreApplication::translate("stud::ui::Chooser", "Version %1").arg(QString::fromLatin1(STUD_VERSION)), &dialog);
