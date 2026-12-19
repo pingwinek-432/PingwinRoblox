@@ -282,11 +282,13 @@ public:
         auto* row = new QHBoxLayout(this);
         row->setContentsMargins(compact_ ? 8 : 14, 0, compact_ ? 12 : 10, 0);
         row->setSpacing(compact_ ? 0 : 6);
-        auto* icon = new QLabel(this);
-        const int side = compact_ ? 16 : 20;
-        icon->setPixmap(QApplication::windowIcon().pixmap(side, side));
-        icon->setFixedWidth(side);
-        parts_.push_back(icon);
+        if (!window_->property(kHideIconProperty).toBool()) {
+            auto* icon = new QLabel(this);
+            const int side = compact_ ? 16 : 20;
+            icon->setPixmap(QApplication::windowIcon().pixmap(side, side));
+            icon->setFixedWidth(side);
+            parts_.push_back(icon);
+        }
         std::vector<Control*> controls;
         const bool minimisable = window_->windowType() != Qt::Dialog || window_->property(kMinimisableProperty).toBool();
         if (compact_) {
