@@ -282,8 +282,9 @@ public:
         auto* row = new QHBoxLayout(this);
         row->setContentsMargins(compact_ ? 8 : 14, 0, compact_ ? 12 : 10, 0);
         row->setSpacing(compact_ ? 0 : 6);
+        QLabel* icon = nullptr;
         if (!window_->property(kHideIconProperty).toBool()) {
-            auto* icon = new QLabel(this);
+            icon = new QLabel(this);
             const int side = compact_ ? 16 : 20;
             icon->setPixmap(QApplication::windowIcon().pixmap(side, side));
             icon->setFixedWidth(side);
@@ -315,9 +316,9 @@ public:
         if (compact_) {
             for (Control* control : controls) row->addWidget(control);
             row->addStretch(1);
-            row->addWidget(icon);
+            if (icon != nullptr) row->addWidget(icon);
         } else {
-            row->addWidget(icon);
+            if (icon != nullptr) row->addWidget(icon);
             row->addStretch(1);
             for (Control* control : controls) row->addWidget(control);
         }
