@@ -48,13 +48,13 @@ constexpr int kControlHeight = 30;
 constexpr int kHoverMs = 140;
 constexpr int kSwitchMs = 160;
 
-QColor kField{0x09, 0x0b, 0x0f};    // grid.css entry: rgba(0, 0, 0, 0.45) on the page
-QColor kPressed{0x2b, 0x33, 0x40};  // rgba(240, 240, 240, 0.12) on a button
-QColor kHot{0x26, 0x33, 0x44};      // a hovered button
-QColor kSelected = QColor::fromRgbF(166 / 255.0, 200 / 255.0, 1.0, 0.10);
+QColor kField{0x05, 0x0d, 0x20};    // grid.css entry: rgba(0, 0, 0, 0.45) on the page
+QColor kPressed{0x08, 0x3b, 0x68};  // rgba(240, 240, 240, 0.12) on a button
+QColor kHot{0x0b, 0x2c, 0x50};      // a hovered button
+QColor kSelected = QColor::fromRgbF(0 / 255.0, 191 / 255.0, 1.0, 0.18);
 QColor kClear{0x20, 0x2b, 0x38, 0};  // kRaised, fully transparent: fades in as kRaised
 QColor kDisabled{0x5d, 0x68, 0x78};
-QColor kAccentHot{0xc1, 0xd8, 0xfa};
+QColor kAccentHot{0x55, 0xe2, 0xff};
 QString g_background;
 bool g_stretch = false;
 bool g_grid = true;
