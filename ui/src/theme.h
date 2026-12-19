@@ -19,20 +19,20 @@ struct StudSettings;
 
 namespace stud::ui::theme {
 
-inline QColor kWindow{0x10, 0x14, 0x1b};     // the page, under the grid
-inline QColor kView{0x12, 0x18, 0x20};       // lists and panels
-inline QColor kCard{0x18, 0x21, 0x2c};       // group boxes and dialogs
-inline QColor kRaised{0x20, 0x2b, 0x38};     // buttons, and anything hovered
-inline QColor kBar{0x0c, 0x0e, 0x12};        // title bars, menus, tooltips
-inline QColor kLine{0x26, 0x33, 0x43};       // separators
-inline QColor kOutline{0x34, 0x44, 0x58};    // borders
+inline QColor kWindow{0x06, 0x0b, 0x1a};     // the page, under the grid
+inline QColor kView{0x0a, 0x14, 0x2a};       // lists and panels
+inline QColor kCard{0x0f, 0x1e, 0x3a};       // group boxes and dialogs
+inline QColor kRaised{0x13, 0x2c, 0x52};     // buttons, and anything hovered
+inline QColor kBar{0x04, 0x09, 0x18};        // title bars, menus, tooltips
+inline QColor kLine{0x12, 0x3b, 0x70};       // separators
+inline QColor kOutline{0x16, 0x5b, 0xa8};    // borders
 inline QColor kText{0xed, 0xf2, 0xf8};
 inline QColor kSecondary{0xac, 0xb9, 0xca};
 inline QColor kMuted{0x84, 0x93, 0xa7};
-inline QColor kAccent{0xa6, 0xc8, 0xff};
-inline QColor kOnAccent{0x0c, 0x18, 0x29};
+inline QColor kAccent{0x00, 0xbf, 0xff};
+inline QColor kOnAccent{0x02, 0x0b, 0x1a};
 inline QColor kShadow{0x00, 0x00, 0x00};
-inline QColor kPanel{0x15, 0x1c, 0x25};
+inline QColor kPanel{0x0b, 0x16, 0x30};
 
 // How long the rainbow, and the stud's gradient wave, take to go round once.
 inline constexpr int kRainbowSeconds = 12;
