@@ -33,6 +33,8 @@ jobs:
             patchelf strace xorg-server-xvfb desktop-file-utils wget
 
       - uses: actions/checkout@v4
+        with:
+          ref: pingwinroblox-neon-ui
 
       - name: Set up version and Rust cache
         uses: ./.github/actions/setup
