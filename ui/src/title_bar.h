@@ -14,5 +14,7 @@ void install();
 inline const char* const kBarlessProperty = "stud-title-bar-none";
 // A dialog that can still be minimised, as a window standing on its own can.
 inline const char* const kMinimisableProperty = "stud-title-bar-minimise";
+// Hide the application icon in this window custom title bar.
+inline const char* const kHideIconProperty = "stud-title-bar-hide-icon";
 
 }
