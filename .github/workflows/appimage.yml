@@ -1,0 +1,62 @@
+name: Build PingwinRoblox AppImage
+
+on:
+  push:
+    branches:
+      - main
+      - pingwinroblox-neon-ui
+    paths:
+      - '**'
+      - '.github/workflows/appimage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  appimage:
+    name: Build Linux AppImage
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    env:
+      STUD_APPIMAGE_IN_CONTAINER: "1"
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel clang mold cmake ninja git python curl zstd nasm vulkan-headers \
+            rust shaderc sdl3 ffmpeg \
+            qt6-base qt6-tools breeze wpewebkit bubblewrap xdg-dbus-proxy openssl libsecret kwindowsystem \
+            vulkan-icd-loader libglvnd mesa libx11 libxext libxi libxrandr \
+            libxcursor libxfixes libxss wayland libxkbcommon libxkbcommon-x11 libdecor \
+            systemd-libs pipewire pipewire-jack libpulse alsa-lib \
+            patchelf strace xorg-server-xvfb desktop-file-utils wget
+
+      - uses: actions/checkout@v4
+
+      - name: Set up version and Rust cache
+        uses: ./.github/actions/setup
+        with:
+          target-cache: appimage
+
+      - name: Build AppImage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export STUD_CMAKE_ARGS="-DSTUD_VERSION=${VERSION}"
+          packaging/build-appimage.sh
+
+      - name: Check AppImage exists
+        run: |
+          appimage="$(find build-appimage/packages -maxdepth 1 -name '*.AppImage' -print -quit)"
+          test -n "$appimage"
+          test -s "$appimage"
+          ls -lh "$appimage"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PingwinRoblox-AppImage
+          path: |
+            build-appimage/packages/*.AppImage
+            build-appimage/packages/*.AppImage.zsync
+          if-no-files-found: error
