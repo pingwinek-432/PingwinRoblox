@@ -1,20 +1,20 @@
 [Desktop Entry]
 Type=Application
-Name=Stud
-Comment=Play and create games on Roblox
+Name=PingwinRoblox
+Comment=Launch Roblox games on Linux
 Exec=stud %u
 Icon=io.github.catpieleaf.Stud
 Terminal=false
 StartupNotify=true
 Categories=Game;
-Keywords=roblox;game;gaming;launcher;studio;
+Keywords=pingwinroblox;roblox;game;gaming;launcher;
 NoDisplay=false
 MimeType=x-scheme-handler/roblox-player;x-scheme-handler/roblox;x-scheme-handler/roblox-studio;x-scheme-handler/roblox-studio-auth;application/x-roblox-rbxl;application/x-roblox-rbxlx;
 StartupWMClass=io.github.catpieleaf.Stud
 Actions=Roblox;Studio;Settings;
 
 [Desktop Action Roblox]
-Name=Roblox Player
+Name=Uruchom Roblox
 Exec=stud --roblox
 Icon=io.github.catpieleaf.Stud-player
 
@@ -24,6 +24,6 @@ Exec=stud --studio
 Icon=io.github.catpieleaf.Stud-studio
 
 [Desktop Action Settings]
-Name=Settings
+Name=Ustawienia
 Exec=stud --settings
 Icon=io.github.catpieleaf.Stud
