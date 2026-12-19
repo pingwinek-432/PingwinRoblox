@@ -6,6 +6,9 @@
 name: Release
 
 on:
+  push:
+    branches:
+      - pingwinroblox-neon-ui
   release:
     types: [published]
   workflow_dispatch:
